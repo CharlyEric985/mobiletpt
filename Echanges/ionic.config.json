@@ -1,0 +1,7 @@
+{
+  "name": "Echanges",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

@@ -1,0 +1,164 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/tab1" color="tertiary"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Proposition</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+
+<ion-content class="ion-padding">
+  <div class="container mt-4">
+    <ion-row>
+      <ion-col>
+        <h1>Echange</h1>
+        <div class="container mt-4 sub-text-gray">
+          <p>{{ sesobj.length + mesobj.length }} items</p>
+        </div>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col size="12">
+        <ion-item-divider></ion-item-divider>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col size="12"  size-lg="8">
+      <ion-col size="12" size-lg="6" >
+        <ion-row>
+          <ion-col size="12">
+            <h2 class="mb-4">Leurs Objets</h2>
+          </ion-col>
+          <ion-col size="12">
+            <ion-card *ngFor="let obj of sesobj" class="mycardresumed">
+              <ion-row>
+                <ion-col size="4">
+                  <img [src]="obj.img" alt="Card image cap" class="image-card">
+                </ion-col>
+                <ion-col size="8">
+                  <ion-card-header>
+                    <ion-card-title>{{ obj.nom_objet }}</ion-card-title>
+                  </ion-card-header>
+                  <ion-card-content>
+                    <ion-button color="tertiary" (click)="addToSelection(sesobjselectionner, obj)">Ajouter</ion-button>
+                  </ion-card-content>
+                </ion-col>
+              </ion-row>
+            </ion-card>
+            <ion-infinite-scroll>
+              <ion-infinite-scroll-content loadingText="Please wait..." loadingSpinner="bubbles"></ion-infinite-scroll-content>
+            </ion-infinite-scroll>
+            <!-- Repeat the ion-card block for other items -->
+          </ion-col>
+        </ion-row>
+      </ion-col>
+      <ion-col size="12" size-lg="6" >
+        <ion-row>
+          <ion-col size="12">
+            <h2 class="mb-4">Vos Objets</h2>
+          </ion-col>
+          <ion-col size="12">
+            <ion-card *ngFor="let obj of mesobj" class="mycardresumed">
+              <ion-row>
+                <ion-col size="4">
+                  <img [src]="obj.img" alt="Card image cap" class="image-card">
+                </ion-col>
+                <ion-col size="8">
+                  <ion-card-header>
+                    <ion-card-title>{{ obj.nom_objet }}</ion-card-title>
+                  </ion-card-header>
+                  <ion-card-content>
+                    <ion-button color="tertiary" (click)="addToSelection(mesobjselectionner, obj)">Ajouter</ion-button>
+                  </ion-card-content>
+                </ion-col>
+              </ion-row>
+            </ion-card>
+            <ion-infinite-scroll>
+              <ion-infinite-scroll-content loadingText="Please wait..." loadingSpinner="bubbles"></ion-infinite-scroll-content>
+            </ion-infinite-scroll>
+            <!-- Repeat the ion-card block for other items -->
+          </ion-col>
+        </ion-row>
+      </ion-col>
+    </ion-col>
+      <ion-col size="12" size-lg="4">
+        <ion-card class="mycard-resume">
+          <ion-card-header>
+            <ion-card-title>Resumer de l’echange a proposer</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <ion-grid>
+              <ion-row>
+                <ion-col size="6" class="border-right content">
+                  <h5>Vos Objets</h5>
+                  <p *ngFor="let obj of mesobjselectionner">{{ obj.nom_objet }}</p>
+                </ion-col>
+                <ion-col size="6" class="content">
+                  <h5>Ses Objets</h5>
+                  <p *ngFor="let obj of sesobjselectionner">{{ obj.nom_objet }}</p>
+                </ion-col>
+              </ion-row>
+            </ion-grid>
+            <ion-footer>
+              <ion-button expand="full" id="open-modal" color="tertiary">Proceder à l’échange</ion-button>
+            </ion-footer>
+          </ion-card-content>
+        </ion-card>
+        <ion-content>
+          <H3>Selectioner un lieu:</H3>
+          <div id="map" ></div>
+        </ion-content>
+      </ion-col>
+    </ion-row>
+  </div>
+  
+  <ion-modal trigger="open-modal" (willDismiss)="onWillDismiss($event)">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-buttons slot="start">
+            <ion-button (click)="cancel()">Fermer</ion-button>
+          </ion-buttons>
+          <ion-title>Information de l'Echange</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="confirm()" [strong]="true">Proceder</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="ion-padding">
+        <ion-list [inset]="true" class="my-5">
+          <ion-input
+            type="text"
+            label="Description"
+            [ngModelOptions]="{standalone: true}" label-placement="floating" fill="outline"
+            [(ngModel)]="description"
+            required
+          ></ion-input>
+          <ion-input
+            type="text"
+            label="Adresse"
+            [ngModelOptions]="{standalone: true}" label-placement="floating" fill="outline"
+            [(ngModel)]="adresse"
+            required
+          ></ion-input>
+          <ion-input
+            type="number"
+            label="Longitude"
+            [ngModelOptions]="{standalone: true}" label-placement="floating" fill="outline"
+            [(ngModel)]="longitude"
+            required
+          ></ion-input>
+          <ion-input
+            type="number"
+            label="Latitude"
+            [ngModelOptions]="{standalone: true}" label-placement="floating" fill="outline"
+            [(ngModel)]="latitude"
+            required
+          ></ion-input>
+          
+        </ion-list>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+</ion-content>

@@ -1,0 +1,40 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/tab2" color="tertiary"></ion-back-button>
+    </ion-buttons>
+    <ion-title>negocier</ion-title>
+  </ion-toolbar>
+</ion-header> 
+<ion-content color="light">
+  <div #messageContainer class="messages">
+    <div *ngFor="let message of messages" class="message-wrapper" [ngClass]="{'user-message': message.idUtilisateur == utilisateurConnecteId, 'other-message': message.idUtilisateur != utilisateurConnecteId}">
+      <div class="message-sender">
+        {{ message.idUtilisateur == utilisateurConnecteId ? 'Vous' : 'Autre utilisateur' }}
+      </div>
+      <div class="message-bubble">
+        {{ message.contenu }}
+      </div>
+    </div>
+  </div>
+</ion-content>
+<ion-footer>
+  <ion-grid>
+    <ion-row>
+      <ion-col size="10">
+        <ion-textarea label="Message"  [(ngModel)]="nouveauMessage" labelPlacement="floating" fill="outline" placeholder="Ecrire le message"></ion-textarea>
+      </ion-col>
+      <ion-col size="2">
+        <ion-button
+        class="rounded-button"
+        fill="solid"
+        size="Small"
+        color="tertiary"
+        (click)="envoyerMessage()"
+      >
+        <ion-icon name="arrow-up" slot="icon-only"></ion-icon>
+      </ion-button>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-footer>

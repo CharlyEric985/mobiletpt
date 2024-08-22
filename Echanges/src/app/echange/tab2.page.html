@@ -1,0 +1,54 @@
+<ion-header>
+    <ion-toolbar>
+      <ion-title>Mes echanges</ion-title>
+    </ion-toolbar>
+  </ion-header>
+  <ion-content>
+  <ion-grid>
+  
+  <ion-row class="mt-4">
+    <ion-card *ngFor="let item of echange">
+        <ion-card-content>
+          <ion-card-title>Échange ID: {{ item.echangeId }}</ion-card-title>
+          <p><strong>Statut:</strong> {{ item.statut }}</p>
+          <p><strong>Date de Proposition:</strong> {{ item.dateProposition }}</p>
+          <p><strong>Description:</strong> {{ item.descriptionEchange }}</p>
+          <p><strong>Adresse Complète:</strong> {{ item.adresseComplete }}</p>
+          <p><strong>Latitude:</strong> {{ item.latitude }}</p>
+          <p><strong>Longitude:</strong> {{ item.longitude }}</p>
+          <p><strong>Proposant:</strong> {{ item.proposantNom }} {{ item.proposantPrenom }}</p>
+          <p><strong>Acceptant:</strong> {{ item.acceptantNom }} {{ item.acceptantPrenom }}</p>
+          
+          <!-- Affichez les boutons Valider et Négocier seulement si monid est égal à proposantId -->
+          <ng-container *ngIf="monid === item.proposantId">
+            
+            <ion-button color="warning" (click)="negocierEchange(item)">
+              <ion-icon slot="start" name="reload"></ion-icon>
+              Négocier
+            </ion-button>
+            <ion-button color="danger" (click)="annulerechange(item)">
+                <ion-icon slot="start" name="close-circle"></ion-icon>
+                Annuler
+              </ion-button>
+          </ng-container>
+          <ng-container *ngIf="monid === item.acceptantId">
+            <ion-button color="warning" (click)="negocierEchange(item)">
+                <ion-icon slot="start" name="reload"></ion-icon>
+                Négocier
+              </ion-button>
+              <ion-button color="danger" (click)="refuserEchange(item)">
+                  <ion-icon slot="start" name="close-circle"></ion-icon>
+                  Refuser
+                </ion-button>
+          <ion-button color="success" (click)="validerEchange(item)">
+            <ion-icon slot="start" name="checkmark-circle"></ion-icon>
+            Valider
+          </ion-button>
+        </ng-container>
+          <!-- Affichez le bouton Refuser pour tout le monde -->
+          
+        </ion-card-content>
+      </ion-card>
+  </ion-row>
+  </ion-grid>
+  </ion-content>

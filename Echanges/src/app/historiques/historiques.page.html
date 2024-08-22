@@ -1,0 +1,48 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Mes historiques</ion-title>
+  </ion-toolbar>
+</ion-header>
+<ion-content>
+<ion-grid>
+  <form >
+  <ion-row>
+    <ion-col size="6" size-lg="3">
+      <ion-input type="text" [(ngModel)]="nom" [ngModelOptions]="{standalone: true}" label-placement="floating" fill="outline" label="Nom proposant"></ion-input>
+    </ion-col>
+    <ion-col size="6" size-lg="3">
+      <ion-input type="text" [(ngModel)]="prenom" [ngModelOptions]="{standalone: true}" label-placement="floating" fill="outline" label="Prenom proposant"></ion-input>
+    </ion-col>
+    <ion-col size="6" size-lg="3">
+      <ion-input type="date" [(ngModel)]="datep" [ngModelOptions]="{standalone: true}" label-placement="floating" fill="outline" display-format="YYYY-MM-DD" label="date de proposition"></ion-input>
+    </ion-col>
+    <ion-col size="6" size-lg="3">
+      <ion-input type="date" [(ngModel)]="datea" [ngModelOptions]="{standalone: true}" label-placement="floating" fill="outline" display-format="YYYY-MM-DD" label="date d'accepation"></ion-input>
+    </ion-col>
+    <ion-col size="6" size-lg="3">
+      <ion-button type="submit" color="tertiary" (click)="recherche()">Rechercher</ion-button>
+    </ion-col>
+  </ion-row>
+</form>
+
+<ion-row class="mt-4">
+  <ion-card *ngFor="let item of historicalItems">
+    <ion-card-content>
+      <ion-card-title>{{ item.description_echange }}</ion-card-title>
+      <p>nom du proposant: {{ item.proposateur_nom }} {{ item.proposateur_prenom }} </p>
+      <p>Date de proposition: {{ item.date_proposition }}</p>
+      <p>Date d'accepation: {{ item.date_acceptation }}</p>
+      <p>Status: 
+        {{ 
+          item.statut === 3 ? 'Refuser' : 
+          item.statut === 1 ? 'Annuler' : 
+          item.statut === 2 ? 'Accepter' : 
+          item.statut === 4 ? 'Negocier' :
+          item.statut === 0 ? 'nouveau' : 'Inconnu' 
+        }}
+      </p>
+    </ion-card-content>
+  </ion-card>
+</ion-row>
+</ion-grid>
+</ion-content>
