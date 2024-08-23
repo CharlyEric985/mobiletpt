@@ -22,7 +22,7 @@
         <!-- Exemple de catégorie -->
         <ion-col *ngFor="let category of categories">
           <ion-card (click)="oncategorieclick(category.categorieId)">
-            <img [src]="category.image" />
+            <img [src]="getimage(category.image)" />
             <ion-card-content class="ion-text-center">
               <ion-card-title>{{ category.nom_Categorie }}</ion-card-title>
             </ion-card-content>

@@ -32,14 +32,14 @@
       <p>nom du proposant: {{ item.proposateur_nom }} {{ item.proposateur_prenom }} </p>
       <p>Date de proposition: {{ item.date_proposition }}</p>
       <p>Date d'accepation: {{ item.date_acceptation }}</p>
-      <p>Status: 
-        {{ 
-          item.statut === 3 ? 'Refuser' : 
-          item.statut === 1 ? 'Annuler' : 
-          item.statut === 2 ? 'Accepter' : 
-          item.statut === 4 ? 'Negocier' :
-          item.statut === 0 ? 'nouveau' : 'Inconnu' 
-        }}
+      <p [ngSwitch]="item.statut">Status: 
+       
+          <ion-badge *ngSwitchCase="3" color="danger">Refuser</ion-badge>
+          <ion-badge *ngSwitchCase="1" color="danger">Annuler</ion-badge>
+          <ion-badge *ngSwitchCase="2" color="tertiary">Accepter</ion-badge>
+          <ion-badge *ngSwitchCase="4" color="warning">Negocier</ion-badge>
+          <ion-badge *ngSwitchCase="0" color="primary">nouveau</ion-badge>
+          <span *ngSwitchDefault>Inconnu</span>       
       </p>
     </ion-card-content>
   </ion-card>

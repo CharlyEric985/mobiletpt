@@ -24,5 +24,15 @@ export class AuthService {
   {
     return jwtDecode(token);
   }
+  expirer(token:any)
+  {
+
+    const pay=this.decodetoken(token);
+    console.log(pay)
+    const expDate = new Date(pay.exp! * 1000); // Multiplier par 1000 car JavaScript utilise des millisecondes
+  // Obtenir la date actuelle
+    const currentDate = new Date();
+    return currentDate > expDate
+  }
   
 }

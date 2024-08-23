@@ -24,7 +24,7 @@
 
     <ion-row>
       <ion-col size="12">
-        <ion-title class="ion-margin-bottom">Vos Objets disponibles</ion-title>
+        <ion-title class="ion-margin-bottom">Vos Objets</ion-title>
       </ion-col>
     </ion-row>
 
@@ -37,7 +37,13 @@
             <ion-card-title>{{ objet.nom_objet }}</ion-card-title> <!-- Affichage du nom de l'objet -->
           </ion-card-header>
           <ion-card-content>
-            <p>{{ objet.details }}</p> <!-- Affichage des détails de l'objet -->
+            <p>{{ objet.details }}</p>
+            <p>
+              <ion-badge *ngIf="objet.etat === '0'" color="success">Disponible</ion-badge>
+            <ion-badge *ngIf="objet.etat === '1'" color="warning">En Echange</ion-badge>
+            <ion-badge *ngIf="objet.etat === '2'" color="danger">retirer</ion-badge>
+            </p>
+             <!-- Affichage des détails de l'objet -->
           </ion-card-content>
         </ion-card>
       </ion-col>

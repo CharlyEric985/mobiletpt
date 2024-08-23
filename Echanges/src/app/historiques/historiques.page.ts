@@ -36,6 +36,7 @@ export class HistoriquesPage implements OnInit {
       }
     );
   }
+
   ngOnInit() {
     const token = localStorage.getItem('authToken');
     const pay=this.auth.decodetoken(token);

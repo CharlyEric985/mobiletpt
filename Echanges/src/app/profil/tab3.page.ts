@@ -28,7 +28,7 @@ export class Tab3Page {
     this.qrCode = new QRCodeStyling({
       width: 300,
       height: 300,
-      data: 'https://angulartpt.onrender.com/login',
+      data: 'https://angulartpt.onrender.com/user-profil/'+pay.sub,
       dotsOptions: {
         color: '#6030ff',
         type: 'rounded',

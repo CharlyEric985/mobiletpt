@@ -4,6 +4,7 @@ import { AuthService } from '../auth.service';
 import { Router } from '@angular/router';
 import { InfiniteScrollCustomEvent } from '@ionic/angular';
 import { DataService } from '../data.service';
+import { imageurl } from '../app.component';
 
 @Component({
   selector: 'app-tab1',
@@ -12,6 +13,10 @@ import { DataService } from '../data.service';
 })
 export class Tab1Page {
 
+  getimage(path:any)
+  {
+    return imageurl+'/images/'+path
+  }
   constructor(private apiService: ApiService,private auth:AuthService,public router:Router,private dataService: DataService) {}
   categories:any = [
   ];

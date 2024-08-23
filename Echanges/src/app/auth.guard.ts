@@ -18,7 +18,9 @@ export class AuthGuard implements CanActivate {
         return false;
       }
       else{
+        // this.router.navigate(['/tabs/tab1']);
         return true;
+        
       }
       
     } else {

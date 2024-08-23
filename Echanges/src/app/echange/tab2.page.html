@@ -10,7 +10,14 @@
     <ion-card *ngFor="let item of echange">
         <ion-card-content>
           <ion-card-title>Échange ID: {{ item.echangeId }}</ion-card-title>
-          <p><strong>Statut:</strong> {{ item.statut }}</p>
+          <p><strong>Statut:</strong>
+            <ion-badge *ngIf="item.statut === '3'" color="danger">Refuser</ion-badge>
+            <ion-badge *ngIf="item.statut === '1'" color="danger">Annuler</ion-badge>
+            <ion-badge *ngIf="item.statut === '2'" color="tertiary">Accepter</ion-badge>
+            <ion-badge *ngIf="item.statut === '4'" color="warning">Negocier</ion-badge>
+            <ion-badge *ngIf="item.statut === '0'" color="primary">nouveau</ion-badge>
+            <span *ngIf="!['0','1','2','3','4'].includes(item.statut)">Inconnu</span>
+          </p>          
           <p><strong>Date de Proposition:</strong> {{ item.dateProposition }}</p>
           <p><strong>Description:</strong> {{ item.descriptionEchange }}</p>
           <p><strong>Adresse Complète:</strong> {{ item.adresseComplete }}</p>

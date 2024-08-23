@@ -14,13 +14,18 @@ export class LoginPage implements OnInit {
   mdp : any; 
   isAlertOpen = false;
   alertButtons = ['OK'];
-  ngOnInit(): void {
-    
-  }
+  
   setOpen(isOpen: boolean) {
     this.isAlertOpen = isOpen;
   }
   constructor(public http:HttpClient, public router:Router,public auth:AuthService) { }
+  ngOnInit(): void {
+    const token = localStorage.getItem('authToken');
+    if(this.auth.expirer(token)==false)
+    {
+      this.router.navigateByUrl('/tabs/tab1')
+    }
+  }
   login() {
     this.auth.login(this.email, this.mdp).subscribe(
       token => {
