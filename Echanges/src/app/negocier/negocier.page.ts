@@ -21,6 +21,15 @@ export class NegocierPage implements OnInit {
       id=params.get('id')
        // Affiche l'ID dans la console pour vérification
     });
+    this.loaddata()
+  }
+  loaddata()
+  {
+    let id=null
+    this.route.paramMap.subscribe(params => {
+      id=params.get('id')
+       // Affiche l'ID dans la console pour vérification
+    });
     this.apiService.getMessagesByEchangeId(id).subscribe(
       (response:any) => {
         console.log(response)
@@ -51,8 +60,13 @@ export class NegocierPage implements OnInit {
       const token = localStorage.getItem('authToken');
     const pay=this.auth.decodetoken(token);
     this.utilisateurConnecteId=parseInt(pay.sub!)
+    let id=null
+    this.route.paramMap.subscribe(params => {
+      id=params.get('id')
+       // Affiche l'ID dans la console pour vérification
+    });
       const message = {
-        echangeId: 36, // Utilisez l'ID d'échange approprié
+        echangeId: id, // Utilisez l'ID d'échange approprié
         contenu: this.nouveauMessage,
         idUtilisateur: this.utilisateurConnecteId,
         date: new Date().toISOString()
@@ -69,7 +83,7 @@ export class NegocierPage implements OnInit {
           // Gérez les erreurs comme nécessaire
         }
       );
-       this.messages.push(message);
+       this.loaddata()
       this.nouveauMessage = '';
       console.log(message)
     }
