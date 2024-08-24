@@ -33,6 +33,7 @@
       <ion-row class="mt-4">
         <ion-col size="12">
           <h2>Objets disponibles</h2>
+          <ion-searchbar [debounce]="1000" (ionInput)="handleInput($event)"></ion-searchbar>
         </ion-col>
           <ion-card *ngFor="let object of objects">
             <ion-card-header>

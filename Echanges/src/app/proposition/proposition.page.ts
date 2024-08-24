@@ -6,6 +6,7 @@ import { ApiService } from '../api.service';
 import { AuthService } from '../auth.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { DataService } from '../data.service';
+import { imageurl } from '../app.component';
 
 @Component({
   selector: 'app-proposition',
@@ -22,6 +23,10 @@ export class PropositionPage implements OnInit {
   longitude:any;
   latitude:any;
   @ViewChild(IonModal) modal: any;
+  getimage(path:any)
+  {
+    return imageurl+'/images/'+path
+  }
   sesobj: any[] = [
     {
       title: 'Heirloom tomato',

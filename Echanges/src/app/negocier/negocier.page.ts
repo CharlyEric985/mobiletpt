@@ -74,12 +74,12 @@ export class NegocierPage implements OnInit {
       console.log(message)
       this.apiService.envoyerMessage(message).subscribe(
         (response:any) => {
-           console.log(response)
+          //  console.log(response)
           // this.messages=response
         },
         async (error:any) => {
          
-          console.error('Erreur lors de la récupération des données : ', error);
+          // console.error('Erreur lors de la récupération des données : ', error);
           // Gérez les erreurs comme nécessaire
         }
       );

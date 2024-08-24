@@ -24,6 +24,19 @@ export class Tab1Page {
   page:any=1;
   categorie:any=0;
   TotalPage:any=0;
+  public results = [...this.objects];
+  handleInput(event:any) {
+    const query = event.target.value.toLowerCase();
+    this.results = this.objects.filter((d: any) => 
+      d.nom_objet.toLowerCase().indexOf(query.toLowerCase()) > -1
+    );    
+    this.objects=this.results
+    if(event.target.value=='')
+    {
+      this.loaddata()
+    }
+    console.log(this.results)
+  }
   loaddata(){
     const token = localStorage.getItem('authToken');
     const pay=this.auth.decodetoken(token);
