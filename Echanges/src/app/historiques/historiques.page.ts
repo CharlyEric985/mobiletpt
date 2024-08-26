@@ -7,7 +7,7 @@ import { AuthService } from '../auth.service';
   templateUrl: './historiques.page.html',
   styleUrls: ['./historiques.page.scss'],
 })
-export class HistoriquesPage implements OnInit {
+export class HistoriquesPage{
   nom:any
   prenom:any
   datep:any
@@ -37,7 +37,7 @@ export class HistoriquesPage implements OnInit {
     );
   }
 
-  ngOnInit() {
+  ionViewWillEnter() {
     const token = localStorage.getItem('authToken');
     const pay=this.auth.decodetoken(token);
     // const params= { statut: 1 }

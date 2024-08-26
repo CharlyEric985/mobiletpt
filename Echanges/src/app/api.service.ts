@@ -72,7 +72,7 @@ export class ApiService {
   }
   getHistoriqueByUserId(userId: any, params?: any): Observable<any> {
     return this.http.get<any>(`https://mbdsp10-8-9-15-53-pnjo.onrender.com/api/historique?utilisateur_id=${userId}`, { params });
-  }
+  } 
   annulerEchange(echangeId: number): Observable<any> {
     return this.http.put<any>(`${this.apiUrlSpring}/${echangeId}/annuler`, {});
   }

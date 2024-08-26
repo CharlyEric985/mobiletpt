@@ -47,7 +47,7 @@ export class Tab1Page {
         this.page=response.pageNumber
         this.TotalPage=response.totalPages
         await this.dataService.setItem('tab1', response)
-        // console.log(response)
+        console.log("objet", JSON.stringify(response.content))
       },
       async (error) => {
         console.error('Erreur lors de la récupération des données : ', error);
@@ -61,7 +61,7 @@ export class Tab1Page {
     this.apiService.getallcategorie().subscribe(
       (response) => {
         this.categories = response; // Stocker les objets de l'utilisateur
-
+        console.log(JSON.stringify(this.categories))
       },
       async (error) => {
         console.error('Erreur lors de la récupération des données : ', error);

@@ -9,13 +9,13 @@ import { ApiService } from '../api.service';
   templateUrl: 'tab2.page.html',
   styleUrls: ['tab2.page.scss']
 })
-export class Tab2Page implements OnInit {
+export class Tab2Page{
 
   constructor(private apiService: ApiService,private auth:AuthService,public router:Router,private dataService: DataService) {}
   echange:any = [];
   pages = [1, 2, 3];
   monid:any
-  ngOnInit(): void {
+  ionViewWillEnter(): void {
     this.loaddata()
   }
   envoyerHistorique(item:any,statuts:any)
